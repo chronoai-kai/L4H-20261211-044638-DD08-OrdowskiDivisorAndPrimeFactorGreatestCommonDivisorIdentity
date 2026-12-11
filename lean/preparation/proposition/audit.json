@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two is the first included index. The natural numbers zero and one fall outside the antecedent and the source sequence range.",
+      "clause": "sequence-domain",
+      "conclusion": "For each index meeting the bound, Lean requires the entire greatest common divisor equality between the two expressions at that index.",
+      "definitions": "The admissible source indices give natural numbers because all integers in the stated range are positive. The input is the index of the same OEIS sequence in both formulations.",
+      "dependencies": "The integer range and its identification with a bounded natural number range follow from the OEIS offset and the natural number order.",
+      "hypotheses": "The first component of the OEIS offset is two. In Lean the implication antecedent imposes exactly this inclusive lower bound.",
+      "nonvacuity": "The antecedent is satisfied at two and at every larger natural number. The least index already gives a prime divisor and positive divisors.",
+      "quantifiers": "The manuscript says each integer in the index range. The Lean universal quantifier ranges over all natural numbers and its bound picks out exactly those indices.",
+      "scope_and_credit": "The index range comes from Ivan Neretin’s OEIS sequence entry and applies to Thomas Ordowski’s conjecture about the value at every such index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor one contributes zero, which leaves the greatest common divisor unchanged. For the index two, the left side takes the gcd of zero and one.",
+      "clause": "positive-divisor-gcd",
+      "conclusion": "The left Lean expression is the value of OEIS A258409 because it takes the same greatest common divisor over the same positive divisors with the same shift.",
+      "definitions": "Mathlib’s natural divisor finite set supplies exactly the positive divisors for a nonzero index. Its gcd maps each of them to its value decreased by one.",
+      "dependencies": "The correspondence uses Mathlib’s natural divisor finite set and the greatest common divisor over its mapped terms.",
+      "hypotheses": "The inclusive lower bound of two makes the index nonzero. Every divisor in the set is at least one, so natural subtraction by one agrees with ordinary subtraction.",
+      "nonvacuity": "The finite set contains one and the index itself. Since the index is at least two, the latter contributes a strictly positive term.",
+      "quantifiers": "At each admissible index the finite set gcd considers every positive divisor of that index, including the index itself and one.",
+      "scope_and_credit": "Ivan Neretin is credited for A258409. Its name gives the divisor-based definition used as the left-hand side of Ordowski’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the index two the right-hand set contains only two, with mapped value one. The contribution of the divisor one on the left is zero.",
+      "clause": "prime-divisor-equality",
+      "conclusion": "Lean equates the all-positive-divisor gcd on the left with the prime-divisor gcd on the right. This is the equation proposed by Ordowski in the source comment.",
+      "definitions": "The Lean prime factor finite set lists each distinct prime divisor of the input once. The mapped term is that prime decreased by one in the natural numbers.",
+      "dependencies": "The Lean target uses Mathlib’s prime factor finite set and finite set gcd. In the OEIS reply Israel uses closure under multiplication to justify the direction from prime divisors to all divisors.",
+      "hypotheses": "Every allowed index has a prime divisor. A prime is at least two, so the subtraction on the right gives a strictly positive natural number.",
+      "nonvacuity": "There is at least one prime divisor at every index in the quantified range, and each such divisor contributes a positive value.",
+      "quantifiers": "The equality is universal over the sequence indices. Its right-hand gcd ranges over precisely the primes that divide that same index.",
+      "scope_and_credit": "Thomas Ordowski proposed this equality and Robert Israel supplied the written proof in the next OEIS comment. Wiseman’s later conjecture concerns successive divisor gaps and their Heinz number.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9dc6bf6fae539a81e86373d1d50013d7bf6cfe7aaa5f81150b67c402c1516e3",
+  "repository": "lean4human/L4H-20261211-044638-DD08-OrdowskiDivisorAndPrimeFactorGreatestCommonDivisorIdentity",
+  "reviewer_operation": "site-review-yQE5n77kFaNtKDRS60YGfRCWMgwGXk-q07cYpydKtnc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the complete Ordowski comment in context. They use the OEIS name to define the value from all positive divisors decreased by one and use the first offset component to set the full index range beginning at two. They require equality with the greatest common divisor of all distinct prime divisors of the same input decreased by one. These conditions match both published translations. The original comment supplies the conjecture and the next comment supplies Israel’s written proof. The later Wiseman comment and its fixed Lean declaration have their own distinct right-hand expressions.",
+  "source_digest": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf",
+  "target_id": "proposition"
+}

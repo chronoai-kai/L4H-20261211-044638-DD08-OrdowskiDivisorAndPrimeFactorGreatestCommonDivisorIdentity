@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $a(n)$ be the greatest common divisor",
+      "id": "sequence-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the greatest common divisor of $d-1$ over all positive divisors $d$ of $n$, as in OEIS A258409.",
+      "id": "positive-divisor-gcd",
+      "lean_fragment": "n.divisors.gcd (fun d => d - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\gcd_{\\substack{p\\mid n\\\\p\\text{ prime}}}(p-1).$$",
+      "id": "prime-divisor-equality",
+      "lean_fragment": "n.divisors.gcd (fun d => d - 1) = n.primeFactors.gcd (fun p => p - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-df34ee311dbc58c09b9f05e49afaa396869ddb4b",
+  "reading": {
+    "en": {
+      "contribution": "For every integer at least two, it equates the greatest common divisor of all positive divisors each decreased by one with the greatest common divisor of all distinct prime divisors each decreased by one.",
+      "credit": "Ivan Neretin authored the OEIS A258409 sequence entry. Thomas Ordowski proposed this identity in September 2016, and Robert Israel gave its proof in the immediately following comment on the same day.",
+      "motivation": "The sequence is defined from all positive divisors. The identity explains why the prime divisors alone determine the same greatest common divisor.",
+      "statement": "For each integer $n\\ge 2$, let $a(n)$ be the greatest common divisor of $d-1$ over all positive divisors $d$ of $n$, as in OEIS A258409. Then\n\n$$a(n)=\\gcd_{\\substack{p\\mid n\\\\p\\text{ prime}}}(p-1).$$",
+      "title": "Ordowski’s greatest common divisor identity for divisors and prime factors"
+    },
+    "zh": {
+      "contribution": "对于每个至少为二的整数，把它的全部正因数各减一后求最大公因数，所得的值等于把它的各个不同素因数各减一后求得的最大公因数。",
+      "credit": "Ivan Neretin 撰写了 OEIS A258409 数列条目。Thomas Ordowski 于二零一六年九月提出此恒等式，Robert Israel 在同日紧接的评论中给出证明。",
+      "motivation": "原数列从全部正因数定义。这个恒等式说明，只用素因数便能得到相同的最大公因数。",
+      "statement": "对每个整数 $n\\ge 2$，令 $a(n)$ 为所有 $d-1$ 的最大公因数，其中 $d$ 遍历 $n$ 的正因数。这就是 OEIS A258409 的定义。则有\n\n$$a(n)=\\gcd_{\\substack{p\\mid n\\\\p\\text{ 为素数}}}(p-1).$$",
+      "title": "Ordowski 的正因数与素因子最大公因数恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-044638-DD08-OrdowskiDivisorAndPrimeFactorGreatestCommonDivisorIdentity",
+  "review_scope": {
+    "boundary_cases": "At the first index, two, the left takes the greatest common divisor of zero and one, and the right takes the greatest common divisor of the single value one. Both give one.",
+    "correspondence": {
+      "conclusion": "The greatest common divisor computed over all positive divisors equals the corresponding greatest common divisor computed over the prime divisors of the same integer.",
+      "correspondence": "The natural number quantifier with its lower bound is the source index range. The two finite set gcd expressions encode the sequence definition and the conjectured expression in the order shown in the frozen manuscript.",
+      "definitions": "The finite set of positive divisors supplies each left-hand term decreased by one. The finite set of distinct prime divisors supplies each right-hand term decreased by one. Both greatest common divisors are taken in the natural numbers.",
+      "hypotheses": "The first component of the OEIS offset places the initial index at two. The frozen target uses every natural number at least two as the input.",
+      "reviewer": "site-review-yQE5n77kFaNtKDRS60YGfRCWMgwGXk-q07cYpydKtnc",
+      "scope": "The complete Ordowski equality covers the full sequence index range. The proposal and Israel’s written proof are consecutive comments in the same OEIS entry.",
+      "source_statement": "The name of OEIS A258409 defines the left side. In the September 2016 comment Thomas Ordowski conjectures that its value equals the greatest common divisor of the prime divisors of the index each decreased by one."
+    },
+    "dependencies": "The target imports Mathlib for natural numbers, their finite divisor sets, and the finite set greatest common divisor. Israel’s contemporaneous written proof uses closure under multiplication of numbers congruent to one.",
+    "domains": "Every index is a natural number at least two. All positive divisors and all prime divisors are positive natural numbers, so decreasing each by one agrees with ordinary subtraction and yields a natural number.",
+    "nonvacuity": "Every admissible index has the positive divisor one and has a prime divisor. The index itself contributes a positive value on the left and every prime divisor contributes a positive value on the right.",
+    "preparer": "site-publication-df34ee311dbc58c09b9f05e49afaa396869ddb4b",
+    "reviewer": "site-review-yQE5n77kFaNtKDRS60YGfRCWMgwGXk-q07cYpydKtnc",
+    "source_sha256": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf",
+    "target_digest": "bedad688991e7b47bce9fbde43ac81f4963140de05d90a129d8e5d56bb29ab59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "The conjecture comment by Thomas Ordowski in OEIS A258409, dated September 14, 2016, and the immediately following reply by Robert Israel.",
+    "path": "README.md",
+    "prior_credit": "Ivan Neretin authored the sequence entry. Thomas Ordowski proposed the identity, and Robert Israel proved it in the same comment thread.",
+    "revision": "df34ee311dbc58c09b9f05e49afaa396869ddb4b",
+    "sha256": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf"
+  },
+  "source_digest": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf",
+  "sources": {
+    "README.md": {
+      "sha256": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    n.divisors.gcd (fun d => d - 1) = n.primeFactors.gcd (fun p => p - 1)\n",
+    "state": "preparing",
+    "target_digest": "bedad688991e7b47bce9fbde43ac81f4963140de05d90a129d8e5d56bb29ab59"
+  },
+  "target_id": "proposition"
+}

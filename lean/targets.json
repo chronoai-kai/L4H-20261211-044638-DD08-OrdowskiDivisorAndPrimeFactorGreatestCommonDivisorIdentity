@@ -24,6 +24,30 @@
           "value": "该恒等式只用同一整数的素因子，就能算出它的全部正因数各减一后所得数值的最大公因数。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first index, two, the left takes the greatest common divisor of zero and one, and the right takes the greatest common divisor of the single value one. Both give one.",
+        "correspondence": {
+          "conclusion": "The greatest common divisor computed over all positive divisors equals the corresponding greatest common divisor computed over the prime divisors of the same integer.",
+          "correspondence": "The natural number quantifier with its lower bound is the source index range. The two finite set gcd expressions encode the sequence definition and the conjectured expression in the order shown in the frozen manuscript.",
+          "definitions": "The finite set of positive divisors supplies each left-hand term decreased by one. The finite set of distinct prime divisors supplies each right-hand term decreased by one. Both greatest common divisors are taken in the natural numbers.",
+          "hypotheses": "The first component of the OEIS offset places the initial index at two. The frozen target uses every natural number at least two as the input.",
+          "reviewer": "site-review-yQE5n77kFaNtKDRS60YGfRCWMgwGXk-q07cYpydKtnc",
+          "scope": "The complete Ordowski equality covers the full sequence index range. The proposal and Israel’s written proof are consecutive comments in the same OEIS entry.",
+          "source_statement": "The name of OEIS A258409 defines the left side. In the September 2016 comment Thomas Ordowski conjectures that its value equals the greatest common divisor of the prime divisors of the index each decreased by one."
+        },
+        "dependencies": "The target imports Mathlib for natural numbers, their finite divisor sets, and the finite set greatest common divisor. Israel’s contemporaneous written proof uses closure under multiplication of numbers congruent to one.",
+        "domains": "Every index is a natural number at least two. All positive divisors and all prime divisors are positive natural numbers, so decreasing each by one agrees with ordinary subtraction and yields a natural number.",
+        "evidence": {
+          "audit_sha256": "4851ac64e96c9d9e125ef542cb2e3063087bf7e88451e573a572738e15dd9b98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9dc6bf6fae539a81e86373d1d50013d7bf6cfe7aaa5f81150b67c402c1516e3"
+        },
+        "nonvacuity": "Every admissible index has the positive divisor one and has a prime divisor. The index itself contributes a positive value on the left and every prime divisor contributes a positive value on the right.",
+        "preparer": "site-publication-df34ee311dbc58c09b9f05e49afaa396869ddb4b",
+        "reviewer": "site-review-yQE5n77kFaNtKDRS60YGfRCWMgwGXk-q07cYpydKtnc",
+        "source_sha256": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf",
+        "target_digest": "bedad688991e7b47bce9fbde43ac81f4963140de05d90a129d8e5d56bb29ab59"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "df34ee311dbc58c09b9f05e49afaa396869ddb4b",
         "sha256": "418a07f557b7c0f962898e3249fe3a9e66b77a807793f325a1cfbaf1a20f81bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bedad688991e7b47bce9fbde43ac81f4963140de05d90a129d8e5d56bb29ab59"
     }
   }
